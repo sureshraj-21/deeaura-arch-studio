@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deeaura Arch Studio | Home Interiors &amp; Modular Kitchens</title>
+  <meta name="description" content="End-to-end home interiors, modular kitchens and wardrobes by Deeaura Arch Studio. Book a free design consultation.">
+  <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
+  <meta property="og:image" content="images/logo-original.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="Deeaura Arch Studio home">
+        <svg class="logo-mark" viewBox="120 225 870 480" aria-hidden="true"><path d="M206 612 L335 612 A183 183 0 0 0 335 245 L143 245 L143 682 L537 682 L590 563 L700 563 A62 100 0 0 0 638 463 L745 245 L967 690"/></svg>
+        <span class="logo-text"><b>DEEAURA</b> <b>ARCHSTUDIO</b><small>Design Elite Elegance</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#budget">Designs</a>
+        <a href="#offering">Offering</a>
+        <a href="#estimate">Cost Estimator</a>
+        <a href="#journey">How it Works</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <a href="#lead" class="btn btn-dark js-quote">Get Free Quote</a>
+    </div>
+  </header>
+
+  <!-- ============ HERO + LEAD FORM ============ -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Beautiful interiors, designed around <em>the way you live</em></h1>
+        <p>End-to-end home interiors with transparent pricing, on-time handover and a dedicated designer from day one.</p>
+      </div>
+
+      <form class="lead-card" id="lead" novalidate>
+        <div class="lead-head">
+          <div>
+            <h2>Let's get you started</h2>
+            <p>Share your details and our designer will call you to schedule a free consultation.</p>
+          </div>
+          <div class="step-ring" id="stepRing" style="--p:50"><span id="stepLabel">1/2</span></div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">✔ 10-year warranty</span>
+          <span class="chip">⌂ 150+ homes</span>
+          <span class="chip">★ 4.8 rating</span>
+        </div>
+
+        <!-- Step 1 -->
+        <fieldset class="step active" data-step="1">
+          <label><span>Name <i>*</i></span>
+            <input type="text" name="name" placeholder="Enter your name" autocomplete="name" required>
+          </label>
+          <label><span>Phone number <i>*</i></span>
+            <div class="phone">
+              <span class="cc">+91</span>
+              <input type="tel" name="phone" placeholder="Enter phone number" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" required>
+            </div>
+          </label>
+          <label class="check"><input type="checkbox" name="whatsapp" checked> Send me updates on WhatsApp</label>
+          <label class="select-wrap">
+            <select name="city" required>
+              <option value="">Select city</option>
+              <option>Chennai</option>
+              <option>Bengaluru</option>
+              <option>Hyderabad</option>
+              <option>Coimbatore</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary btn-full" id="nextStep">Next</button>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="step" data-step="2">
+          <p class="q">Property type</p>
+          <div class="pills" data-name="property">
+            <button type="button" class="pill">1 BHK</button>
+            <button type="button" class="pill active">2 BHK</button>
+            <button type="button" class="pill">3 BHK</button>
+            <button type="button" class="pill">4+ BHK / Villa</button>
+          </div>
+          <p class="q">What do you need?</p>
+          <div class="pills" data-name="scope">
+            <button type="button" class="pill active">Full home</button>
+            <button type="button" class="pill">Modular kitchen</button>
+            <button type="button" class="pill">Wardrobes</button>
+            <button type="button" class="pill">Renovation</button>
+          </div>
+          <p class="q">When do you want to start?</p>
+          <div class="pills" data-name="when">
+            <button type="button" class="pill active">Within a month</button>
+            <button type="button" class="pill">1–3 months</button>
+            <button type="button" class="pill">Just exploring</button>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost-dark" id="prevStep">Back</button>
+            <button type="submit" class="btn btn-primary">Book Free Consultation</button>
+          </div>
+        </fieldset>
+
+        <!-- Done -->
+        <div class="step done" data-step="3">
+          <div class="done-icon">✓</div>
+          <h3>Thank you, <span id="doneName"></span>!</h3>
+          <p>WhatsApp has opened with your details. Please tap <b>Send</b> so our team receives your enquiry.</p>
+          <a href="https://wa.me/917339419037" id="waSend" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+        </div>
+
+        <p class="form-error" id="formError" aria-live="polite"></p>
+        <p class="fine">By submitting this form, you agree to our <a href="#">privacy policy</a> &amp; <a href="#">terms</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ PROMISE STRIP ============ -->
+  <section class="promise">
+    <div class="container promise-grid">
+      <div class="promise-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <strong>45 days</strong><span>Move-in guarantee*</span>
+      </div>
+      <div class="promise-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <strong>10-year</strong><span>Warranty*</span>
+      </div>
+      <div class="promise-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M7 9h10M10 4c4 0 4 5 0 5H7l8 11"/></svg>
+        <strong>100%</strong><span>Transparent pricing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats-sec">
+    <div class="container">
+      <h2 class="center">Why homeowners trust Deeaura</h2>
+      <div class="stats">
+        <div><strong data-count="150" data-suffix="+">0</strong><span>Homes delivered</span></div>
+        <div><strong data-count="25" data-suffix="+">0</strong><span>Designers &amp; experts</span></div>
+        <div><strong data-count="10" data-suffix="+">0</strong><span>Years of experience</span></div>
+        <div><strong data-count="4.8" data-decimals="1">0</strong><span>Client rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOMES FOR EVERY BUDGET ============ -->
+  <section class="section budget" id="budget">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Homes for every budget</h2>
+          <p>Our designers work with you, keeping your requirements and budget in mind.</p>
+        </div>
+        <a href="#lead" class="btn btn-dark js-quote">Get Free Quote</a>
+      </div>
+      <div class="carousel" id="budgetCarousel">
+        <article class="b-card">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="2 BHK living room interior" loading="lazy">
+          <span class="tag">Starting at ₹3.5L*</span>
+          <div class="b-foot"><h3>2 BHK</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for 2 BHK">→</a></div>
+        </article>
+        <article class="b-card">
+          <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=80" alt="3 BHK living room interior" loading="lazy">
+          <span class="tag">Starting at ₹4.5L*</span>
+          <div class="b-foot"><h3>3 BHK</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for 3 BHK">→</a></div>
+        </article>
+        <article class="b-card">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="4 BHK master bedroom interior" loading="lazy">
+          <span class="tag">Starting at ₹6L*</span>
+          <div class="b-foot"><h3>4 BHK &amp; Villas</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for 4 BHK">→</a></div>
+        </article>
+        <article class="b-card">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Modular kitchen" loading="lazy">
+          <span class="tag">Starting at ₹1.5L*</span>
+          <div class="b-foot"><h3>Modular kitchens</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for a modular kitchen">→</a></div>
+        </article>
+        <article class="b-card">
+          <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=700&q=80" alt="Bedroom with built-in wardrobe" loading="lazy">
+          <span class="tag">Starting at ₹80K*</span>
+          <div class="b-foot"><h3>Wardrobes</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for wardrobes">→</a></div>
+        </article>
+        <article class="b-card">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Office interior" loading="lazy">
+          <span class="tag">Custom quote</span>
+          <div class="b-foot"><h3>Offices &amp; Retail</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for commercial interiors">→</a></div>
+        </article>
+      </div>
+      <div class="carousel-foot">
+        <p class="note">*Indicative prices for modular interiors in new homes. Final cost depends on size, materials and scope.</p>
+        <div class="car-btns">
+          <button class="round" data-dir="-1" aria-label="Previous">←</button>
+          <button class="round" data-dir="1" aria-label="Next">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFFERING ============ -->
+  <section class="section offering" id="offering">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Our interiors offering</h2>
+        <a href="#lead" class="btn btn-dark js-quote">Get Free Quote</a>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Our services</h3>
+          <ul>
+            <li>Modular kitchens</li>
+            <li>Modular wardrobes &amp; storage</li>
+            <li>Living &amp; dining interiors</li>
+            <li>Lighting design</li>
+            <li>Flooring &amp; tiling</li>
+            <li>Electrical &amp; civil work</li>
+            <li>False ceiling</li>
+            <li>Wall design &amp; painting</li>
+          </ul>
+        </div>
+        <div class="offer-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Warranty &amp; care</h3>
+          <ul>
+            <li>Up to 10-year warranty on modular products*</li>
+            <li>1-year on-site service warranty on civil, electrical, painting and plumbing work*</li>
+            <li>Free post-handover check-up within 6 months</li>
+            <li>Dedicated after-care helpline</li>
+          </ul>
+        </div>
+        <div class="offer-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Materials &amp; quality</h3>
+          <ul>
+            <li>BWP plywood for kitchens and wet areas, so cabinets resist moisture</li>
+            <li>Edge-banded panels for a seamless, long-lasting finish</li>
+            <li>Soft-close hinges and channels from trusted brands</li>
+            <li>Factory-finished modules with a multi-point quality check</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COST ESTIMATOR ============ -->
+  <section class="section estimate" id="estimate">
+    <div class="container">
+      <div class="center">
+        <h2>Get an instant estimate</h2>
+        <p class="lead">Answer three quick questions to see an approximate budget for your home.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-inputs">
+          <p class="q">1. What are you designing?</p>
+          <div class="pills light" data-calc="scope">
+            <button type="button" class="pill active" data-val="home">Full home</button>
+            <button type="button" class="pill" data-val="kitchen">Kitchen</button>
+            <button type="button" class="pill" data-val="wardrobe">Wardrobes</button>
+          </div>
+          <p class="q">2. Home size</p>
+          <div class="pills light" data-calc="size">
+            <button type="button" class="pill" data-val="1">1 BHK</button>
+            <button type="button" class="pill active" data-val="2">2 BHK</button>
+            <button type="button" class="pill" data-val="3">3 BHK</button>
+            <button type="button" class="pill" data-val="4">4 BHK</button>
+          </div>
+          <p class="q">3. Finish package</p>
+          <div class="pills light" data-calc="pkg">
+            <button type="button" class="pill active" data-val="essential">Essential</button>
+            <button type="button" class="pill" data-val="premium">Premium</button>
+            <button type="button" class="pill" data-val="luxe">Luxe</button>
+          </div>
+        </div>
+        <div class="calc-result">
+          <p class="small">Estimated budget</p>
+          <p class="range" id="calcRange">₹0</p>
+          <p class="small" id="calcNote"></p>
+          <a href="#lead" class="btn btn-primary btn-full js-quote">Get Exact Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Recently delivered homes</h2>
+          <p>A look at spaces our team has designed and built.</p>
+        </div>
+      </div>
+      <div class="project-grid">
+        <figure class="project tall"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Neutral living room" loading="lazy"><figcaption>The Linen House · 3 BHK</figcaption></figure>
+        <figure class="project"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Living room with yellow accent chair" loading="lazy"><figcaption>Sunlit Corner · 2 BHK</figcaption></figure>
+        <figure class="project"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Timber-clad modern house" loading="lazy"><figcaption>Timber Courtyard · Villa</figcaption></figure>
+        <figure class="project wide"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" alt="Café interior" loading="lazy"><figcaption>Brew &amp; Co. · Café</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO VISIT ============ -->
+  <section class="section visit" id="visit">
+    <div class="container visit-grid">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Deeaura design studio" loading="lazy">
+      <div class="visit-info">
+        <h2>Visit our design studio</h2>
+        <p>See materials, finishes and full-size kitchen and wardrobe modules in person, and meet your designer over a coffee.</p>
+        <!-- Update with the studio's real details -->
+        <ul>
+          <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&query=83%2F84+Mahatma+Gandhi+Street+Christ+Colony+Kovilpathagai+Avadi+Chennai+600062" target="_blank" rel="noopener">83/84, Mahatma Gandhi Street, Christ Colony, Kovilpathagai, Avadi, Chennai – 600062</a></li>
+          <li><span>Hours</span>Tue – Sun · 11 AM – 8 PM</li>
+          <li><span>Phone</span><a href="tel:+917339419037">+91 73394 19037</a></li>
+          <li><span>Email</span><a href="mailto:deeauraarchstudio@gmail.com">deeauraarchstudio@gmail.com</a></li>
+        </ul>
+        <a href="#lead" class="btn btn-dark js-quote">Schedule a Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="section journey" id="journey">
+    <div class="container center">
+      <h2>Your home interior journey: simple and hassle-free</h2>
+      <ol class="steps">
+        <li><span class="ic">1</span><strong>Meet a designer</strong><small>Free consultation</small></li>
+        <li><span class="ic">2</span><strong>Design &amp; 3D</strong><small>See it before it's built</small></li>
+        <li><span class="ic">3</span><strong>Book &amp; finalise</strong><small>Fixed, transparent quote</small></li>
+        <li><span class="ic">4</span><strong>Execution</strong><small>Factory-made, site-installed</small></li>
+        <li><span class="ic">5</span><strong>Move in</strong><small>Handover &amp; after-care</small></li>
+      </ol>
+      <a href="#lead" class="btn btn-dark js-quote">Book Free Consultation</a>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <!-- Reviews shown here come from js/reviews.js -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>What our homeowners say</h2>
+          <p>Hear it from our clients.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="openReview">★ Write a Review</button>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- Write-a-review popup -->
+  <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
+    <form id="reviewForm" novalidate>
+      <button type="button" class="dlg-close" id="closeReview" aria-label="Close">&times;</button>
+      <div class="rv-body">
+        <h3 id="reviewTitle">Share your experience</h3>
+        <p class="rv-sub">How was your project with Deeaura Arch Studio?</p>
+
+        <p class="q">Your rating</p>
+        <div class="stars" id="starInput" role="radiogroup" aria-label="Rating">
+          <button type="button" role="radio" aria-checked="false" aria-label="1 star" data-v="1">★</button>
+          <button type="button" role="radio" aria-checked="false" aria-label="2 stars" data-v="2">★</button>
+          <button type="button" role="radio" aria-checked="false" aria-label="3 stars" data-v="3">★</button>
+          <button type="button" role="radio" aria-checked="false" aria-label="4 stars" data-v="4">★</button>
+          <button type="button" role="radio" aria-checked="false" aria-label="5 stars" data-v="5">★</button>
+        </div>
+
+        <label>Your name<input type="text" name="rname" placeholder="e.g. Priya Raman" required></label>
+        <div class="rv-row">
+          <label>Project
+            <select name="rproject">
+              <option>2 BHK</option>
+              <option>3 BHK</option>
+              <option>4 BHK / Villa</option>
+              <option>Modular kitchen</option>
+              <option>Wardrobes</option>
+              <option>Renovation</option>
+              <option>Office / Commercial</option>
+            </select>
+          </label>
+          <label>Area / City<input type="text" name="rcity" placeholder="e.g. Avadi"></label>
+        </div>
+        <label>Your review<textarea name="rtext" rows="4" placeholder="Tell others what you liked about working with us…" required></textarea></label>
+
+        <p class="form-error" id="reviewError" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-full">Submit Review</button>
+        <p class="fine">Your review is sent to our team on WhatsApp and appears here once approved.</p>
+      </div>
+      <div class="rv-done">
+        <div class="done-icon">✓</div>
+        <h3>Thank you for your review!</h3>
+        <p>WhatsApp has opened with your review. Please tap <b>Send</b>, and we'll publish it on our website after approval.</p>
+        <a href="#" id="reviewWa" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq">
+    <div class="container narrow">
+      <h2 class="center">Frequently asked questions</h2>
+      <details open>
+        <summary>How much do home interiors cost?</summary>
+        <p>Costs depend on home size, scope and finishes. Modular interiors for a 2 BHK typically start around ₹3.5 lakh. Use the estimator above for a quick range, or book a free consultation for an exact quote.</p>
+      </details>
+      <details>
+        <summary>How long does it take to complete?</summary>
+        <p>Most homes are handed over within 45 days of design sign-off. Larger homes and civil-heavy renovations may take longer; your designer will share a clear timeline upfront.</p>
+      </details>
+      <details>
+        <summary>Is the first consultation really free?</summary>
+        <p>Yes. The first meeting, site measurement and initial design proposal are free, with no obligation to book.</p>
+      </details>
+      <details>
+        <summary>What does the warranty cover?</summary>
+        <p>Modular kitchens and wardrobes are covered for up to 10 years against manufacturing defects. On-site services such as electrical, painting and plumbing carry a 1-year warranty.</p>
+      </details>
+      <details>
+        <summary>Do you offer EMI or staged payments?</summary>
+        <p>Yes. Payments are split into milestones (booking, production start and handover), and EMI options are available through partner banks.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="cta-banner">
+    <div class="container cta-inner">
+      <div>
+        <h2>Ready to design your dream home?</h2>
+        <p>Talk to a Deeaura designer today. It's free.</p>
+      </div>
+      <a href="#lead" class="btn btn-primary js-quote">Get Free Quote</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="logo logo-light">
+          <svg class="logo-mark" viewBox="120 225 870 480" aria-hidden="true"><path d="M206 612 L335 612 A183 183 0 0 0 335 245 L143 245 L143 682 L537 682 L590 563 L700 563 A62 100 0 0 0 638 463 L745 245 L967 690"/></svg>
+          <span class="logo-text"><b>DEEAURA</b> <b>ARCHSTUDIO</b><small>Design Elite Elegance</small></span>
+        </a>
+        <p>Thoughtful interiors, built to last.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#budget">Designs</a>
+        <a href="#offering">Offering</a>
+        <a href="#estimate">Cost Estimator</a>
+        <a href="#faq">FAQs</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+917339419037">+91 73394 19037</a>
+        <a href="mailto:deeauraarchstudio@gmail.com">deeauraarchstudio@gmail.com</a>
+        <span>83/84, Mahatma Gandhi Street, Christ Colony, Kovilpathagai, Avadi, Chennai – 600062</span>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <span id="year"></span> Deeaura Arch Studio. All rights reserved.</div>
+  </footer>
+
+  <!-- Floating WhatsApp (replace number) -->
+  <a class="wa" href="https://wa.me/917339419037" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+
+  <!-- Mobile sticky CTA -->
+  <div class="mobile-cta">
+    <a href="tel:+917339419037" class="btn btn-ghost-dark">Call Us</a>
+    <a href="#lead" class="btn btn-primary js-quote">Get Free Quote</a>
+  </div>
+
+  <script src="js/reviews.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
