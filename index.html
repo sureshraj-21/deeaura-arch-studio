@@ -21,7 +21,7 @@
         <svg class="logo-mark" viewBox="120 225 870 480" aria-hidden="true"><path d="M206 612 L335 612 A183 183 0 0 0 335 245 L143 245 L143 682 L537 682 L590 563 L700 563 A62 100 0 0 0 638 463 L745 245 L967 690"/></svg>
         <span class="logo-text"><b>DEEAURA</b> <b>ARCHSTUDIO</b><small>Design Elite Elegance</small></span>
       </a>
-      <nav class="nav-links" aria-label="Main">
+      <nav class="nav-links" id="mainNav" aria-label="Main">
         <a href="#budget">Designs</a>
         <a href="#offering">Offering</a>
         <a href="#estimate">Cost Estimator</a>
@@ -29,6 +29,7 @@
         <a href="#faq">FAQs</a>
       </nav>
       <a href="#lead" class="btn btn-dark js-quote">Get Free Quote</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -55,6 +56,8 @@
           <span class="chip">⌂ 150+ homes</span>
           <span class="chip">★ 4.8 rating</span>
         </div>
+
+        <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true"> <!-- hidden from people, catches spam bots -->
 
         <!-- Step 1 -->
         <fieldset class="step active" data-step="1">
@@ -89,10 +92,11 @@
             <button type="button" class="pill active">2 BHK</button>
             <button type="button" class="pill">3 BHK</button>
             <button type="button" class="pill">4+ BHK / Villa</button>
+            <button type="button" class="pill">Office / Retail</button>
           </div>
           <p class="q">What do you need?</p>
           <div class="pills" data-name="scope">
-            <button type="button" class="pill active">Full home</button>
+            <button type="button" class="pill active">Full interiors</button>
             <button type="button" class="pill">Modular kitchen</button>
             <button type="button" class="pill">Wardrobes</button>
             <button type="button" class="pill">Renovation</button>
@@ -113,12 +117,11 @@
         <div class="step done" data-step="3">
           <div class="done-icon">✓</div>
           <h3>Thank you, <span id="doneName"></span>!</h3>
-          <p>WhatsApp has opened with your details. Please tap <b>Send</b> so our team receives your enquiry.</p>
-          <a href="https://wa.me/917339419037" id="waSend" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+          <p>We have received your enquiry. Our designer will call you soon.</p>
         </div>
 
         <p class="form-error" id="formError" aria-live="polite"></p>
-        <p class="fine">By submitting this form, you agree to our <a href="#">privacy policy</a> &amp; <a href="#">terms</a>.</p>
+        <p class="fine">By submitting this form, you agree to our <a href="privacy.html" target="_blank">privacy policy</a> &amp; <a href="terms.html" target="_blank">terms</a>.</p>
       </form>
     </div>
   </section>
@@ -168,32 +171,32 @@
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="2 BHK living room interior" loading="lazy">
           <span class="tag">Starting at ₹3.5L*</span>
-          <div class="b-foot"><h3>2 BHK</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for 2 BHK">→</a></div>
+          <div class="b-foot"><h3>2 BHK</h3><a href="#lead" class="arrow js-quote" data-property="2 BHK" data-scope="Full interiors" aria-label="Get a quote for 2 BHK">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=80" alt="3 BHK living room interior" loading="lazy">
           <span class="tag">Starting at ₹4.5L*</span>
-          <div class="b-foot"><h3>3 BHK</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for 3 BHK">→</a></div>
+          <div class="b-foot"><h3>3 BHK</h3><a href="#lead" class="arrow js-quote" data-property="3 BHK" data-scope="Full interiors" aria-label="Get a quote for 3 BHK">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="4 BHK master bedroom interior" loading="lazy">
           <span class="tag">Starting at ₹6L*</span>
-          <div class="b-foot"><h3>4 BHK &amp; Villas</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for 4 BHK">→</a></div>
+          <div class="b-foot"><h3>4 BHK &amp; Villas</h3><a href="#lead" class="arrow js-quote" data-property="4+ BHK / Villa" data-scope="Full interiors" aria-label="Get a quote for 4 BHK">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Modular kitchen" loading="lazy">
           <span class="tag">Starting at ₹1.5L*</span>
-          <div class="b-foot"><h3>Modular kitchens</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for a modular kitchen">→</a></div>
+          <div class="b-foot"><h3>Modular kitchens</h3><a href="#lead" class="arrow js-quote" data-scope="Modular kitchen" aria-label="Get a quote for a modular kitchen">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=700&q=80" alt="Bedroom with built-in wardrobe" loading="lazy">
           <span class="tag">Starting at ₹80K*</span>
-          <div class="b-foot"><h3>Wardrobes</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for wardrobes">→</a></div>
+          <div class="b-foot"><h3>Wardrobes</h3><a href="#lead" class="arrow js-quote" data-scope="Wardrobes" aria-label="Get a quote for wardrobes">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Office interior" loading="lazy">
           <span class="tag">Custom quote</span>
-          <div class="b-foot"><h3>Offices &amp; Retail</h3><a href="#lead" class="arrow js-quote" aria-label="Get a quote for commercial interiors">→</a></div>
+          <div class="b-foot"><h3>Offices &amp; Retail</h3><a href="#lead" class="arrow js-quote" data-property="Office / Retail" data-scope="Full interiors" aria-label="Get a quote for commercial interiors">→</a></div>
         </article>
       </div>
       <div class="carousel-foot">
@@ -282,7 +285,7 @@
           <p class="small">Estimated budget</p>
           <p class="range" id="calcRange">₹0</p>
           <p class="small" id="calcNote"></p>
-          <a href="#lead" class="btn btn-primary btn-full js-quote">Get Exact Quote</a>
+          <a href="#lead" class="btn btn-primary btn-full js-quote" id="calcQuote">Get Exact Quote</a>
         </div>
       </div>
     </div>
@@ -320,7 +323,7 @@
           <li><span>Phone</span><a href="tel:+917339419037">+91 73394 19037</a></li>
           <li><span>Email</span><a href="mailto:deeauraarchstudio@gmail.com">deeauraarchstudio@gmail.com</a></li>
         </ul>
-        <a href="#lead" class="btn btn-dark js-quote">Schedule a Visit</a>
+        <a href="#lead" class="btn btn-dark js-quote" data-note="I would like to visit the design studio">Schedule a Visit</a>
       </div>
     </div>
   </section>
@@ -341,7 +344,7 @@
   </section>
 
   <!-- ============ TESTIMONIALS ============ -->
-  <!-- Reviews shown here come from js/reviews.js -->
+  <!-- Shows the reviews approved by the studio (see backend/SETUP.md) -->
   <section class="section reviews" id="reviews">
     <div class="container">
       <div class="sec-head">
@@ -351,7 +354,7 @@
         </div>
         <button type="button" class="btn btn-primary" id="openReview">★ Write a Review</button>
       </div>
-      <div class="review-grid" id="reviewGrid"></div>
+      <div class="review-grid" id="reviewGrid"><p class="rv-empty">Loading reviews…</p></div>
     </div>
   </section>
 
@@ -359,6 +362,7 @@
   <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
     <form id="reviewForm" novalidate>
       <button type="button" class="dlg-close" id="closeReview" aria-label="Close">&times;</button>
+      <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="rv-body">
         <h3 id="reviewTitle">Share your experience</h3>
         <p class="rv-sub">How was your project with Deeaura Arch Studio?</p>
@@ -391,13 +395,12 @@
 
         <p class="form-error" id="reviewError" aria-live="polite"></p>
         <button type="submit" class="btn btn-primary btn-full">Submit Review</button>
-        <p class="fine">Your review is sent to our team on WhatsApp and appears here once approved.</p>
+        <p class="fine">Your review is sent to our team and appears here once approved.</p>
       </div>
       <div class="rv-done">
         <div class="done-icon">✓</div>
         <h3>Thank you for your review!</h3>
-        <p>WhatsApp has opened with your review. Please tap <b>Send</b>, and we'll publish it on our website after approval.</p>
-        <a href="#" id="reviewWa" class="btn btn-wa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+        <p>We have received your review and will publish it on our website after approval.</p>
       </div>
     </form>
   </dialog>
@@ -466,11 +469,13 @@
       <div>
         <h4>Follow</h4>
         <a href="#">Instagram</a>
-        <a href="#">Pinterest</a>
-        <a href="#">YouTube</a>
+        <!-- Add the page address in href, then move these two lines out of this comment
+        <a href="">Pinterest</a>
+        <a href="">YouTube</a>
+        -->
       </div>
     </div>
-    <div class="container footer-bottom">© <span id="year"></span> Deeaura Arch Studio. All rights reserved.</div>
+    <div class="container footer-bottom">© <span id="year"></span> Deeaura Arch Studio. All rights reserved. · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></div>
   </footer>
 
   <!-- Floating WhatsApp (replace number) -->
@@ -484,7 +489,7 @@
     <a href="#lead" class="btn btn-primary js-quote">Get Free Quote</a>
   </div>
 
-  <script src="js/reviews.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
