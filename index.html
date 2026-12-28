@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deeaura Arch Studio | Home Interiors &amp; Modular Kitchens</title>
-  <meta name="description" content="Interiors for apartments, individual houses and commercial spaces, modular kitchens and wardrobes by Deeaura Arch Studio. Book a free design consultation.">
+  <meta name="description" content="Interiors for apartments and individual houses, modular kitchens and wardrobes by Deeaura Arch Studio. Book a free design consultation.">
   <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
   <meta property="og:image" content="images/logo-original.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
         <a href="#budget">Designs</a>
         <a href="#offering">Offering</a>
         <a href="#estimate">Cost Estimator</a>
-        <a href="#journey">How it Works</a>
+        <a href="#gallery">Gallery</a>
         <a href="#faq">FAQs</a>
       </nav>
       <a href="#lead" class="btn btn-dark js-quote">Get Free Quote</a>
@@ -40,7 +40,7 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1>Beautiful interiors, designed around <em>the way you live</em></h1>
-        <p>End-to-end interiors for apartments, individual houses and commercial spaces, with transparent pricing, on-time handover and a dedicated designer from day one.</p>
+        <p>End-to-end interiors for apartments and individual houses, with transparent pricing, on-time handover and a dedicated designer from day one.</p>
       </div>
 
       <form class="lead-card" id="lead" novalidate>
@@ -91,25 +91,13 @@
           <div class="pills" data-name="type">
             <button type="button" class="pill active">Apartment</button>
             <button type="button" class="pill">Individual house</button>
-            <button type="button" class="pill">Commercial</button>
           </div>
-          <div class="opt-group" data-for="home">
-            <p class="q">Home size</p>
-            <div class="pills" data-name="size">
-              <button type="button" class="pill">1 BHK</button>
-              <button type="button" class="pill active">2 BHK</button>
-              <button type="button" class="pill">3 BHK</button>
-              <button type="button" class="pill">4+ BHK</button>
-            </div>
-          </div>
-          <div class="opt-group" data-for="commercial" hidden>
-            <p class="q">Type of space</p>
-            <div class="pills" data-name="space">
-              <button type="button" class="pill active">Office</button>
-              <button type="button" class="pill">Shop / Showroom</button>
-              <button type="button" class="pill">Café / Restaurant</button>
-              <button type="button" class="pill">Other</button>
-            </div>
+          <p class="q">Home size</p>
+          <div class="pills" data-name="size">
+            <button type="button" class="pill">1 BHK</button>
+            <button type="button" class="pill active">2 BHK</button>
+            <button type="button" class="pill">3 BHK</button>
+            <button type="button" class="pill">4+ BHK</button>
           </div>
           <p class="q">What do you need?</p>
           <div class="pills" data-name="scope">
@@ -211,11 +199,6 @@
           <span class="tag">Starting at ₹80K*</span>
           <div class="b-foot"><h3>Wardrobes</h3><a href="#lead" class="arrow js-quote" data-scope="Wardrobes" aria-label="Get a quote for wardrobes">→</a></div>
         </article>
-        <article class="b-card">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Office interior" loading="lazy">
-          <span class="tag">Custom quote</span>
-          <div class="b-foot"><h3>Offices &amp; Retail</h3><a href="#lead" class="arrow js-quote" data-type="Commercial" data-scope="Full interiors" aria-label="Get a quote for commercial interiors">→</a></div>
-        </article>
       </div>
       <div class="carousel-foot">
         <p class="note">*Indicative prices for modular interiors in new homes. Final cost depends on size, materials and scope.</p>
@@ -281,35 +264,17 @@
         <div class="calc-inputs">
           <p class="q">1. Property type</p>
           <div class="pills light" data-calc="type">
-            <button type="button" class="pill active" data-val="home">Apartment</button>
-            <button type="button" class="pill" data-val="home">Individual house</button>
-            <button type="button" class="pill" data-val="commercial">Commercial</button>
+            <button type="button" class="pill active">Apartment</button>
+            <button type="button" class="pill">Individual house</button>
           </div>
           <p class="q" id="needsLabel">2. What do you need? <span class="q-hint">Choose all that apply</span></p>
-          <div class="pills light" data-calc="shopNeeds" data-for="commercial" data-multi role="group" aria-labelledby="needsLabel" hidden>
-            <button type="button" class="pill active" aria-pressed="true">Furniture &amp; storage</button>
-            <button type="button" class="pill" aria-pressed="false">False ceiling</button>
-            <button type="button" class="pill" aria-pressed="false">Lighting &amp; electrical</button>
-            <button type="button" class="pill" aria-pressed="false">Flooring</button>
-            <button type="button" class="pill" aria-pressed="false">Painting</button>
-          </div>
-          <div class="pills light" data-calc="needs" data-for="home" data-multi role="group" aria-labelledby="needsLabel">
+          <div class="pills light" data-calc="needs" data-multi role="group" aria-labelledby="needsLabel">
             <button type="button" class="pill active" aria-pressed="true" data-val="kitchen">Modular kitchen</button>
             <button type="button" class="pill active" aria-pressed="true" data-val="wardrobe">Wardrobes</button>
             <button type="button" class="pill" aria-pressed="false" data-val="living">Living &amp; dining</button>
             <button type="button" class="pill" aria-pressed="false" data-val="ceiling">False ceiling</button>
             <button type="button" class="pill" aria-pressed="false" data-val="painting">Painting</button>
           </div>
-          <div class="opt-group" data-for="commercial" hidden>
-            <p class="q">3. Type of space</p>
-            <div class="pills light" data-calc="space">
-              <button type="button" class="pill active">Office</button>
-              <button type="button" class="pill">Shop / Showroom</button>
-              <button type="button" class="pill">Café / Restaurant</button>
-              <button type="button" class="pill">Other</button>
-            </div>
-          </div>
-          <div class="opt-group" data-for="home">
           <p class="q">3. Home size</p>
           <div class="pills light" data-calc="size">
             <button type="button" class="pill" data-val="1">1 BHK</button>
@@ -319,10 +284,9 @@
           </div>
           <p class="q">4. Finish package</p>
           <div class="pills light" data-calc="pkg">
-            <button type="button" class="pill active" data-val="essential">Essential</button>
+            <button type="button" class="pill active" data-val="medium">Medium</button>
+            <button type="button" class="pill" data-val="high">High</button>
             <button type="button" class="pill" data-val="premium">Premium</button>
-            <button type="button" class="pill" data-val="luxe">Luxe</button>
-          </div>
           </div>
         </div>
         <div class="calc-result">
@@ -335,52 +299,44 @@
     </div>
   </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="section projects" id="projects">
+  <!-- ============ GALLERY ============ -->
+  <!-- Photos are listed in js/gallery.js -->
+  <section class="section gallery" id="gallery">
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2>Recently delivered homes</h2>
-          <p>A look at spaces our team has designed and built.</p>
+          <h2>Our projects</h2>
+          <p>Homes designed and built by our team.</p>
         </div>
       </div>
-      <div class="project-grid">
-        <figure class="project tall"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Neutral living room" loading="lazy"><figcaption>The Linen House · 3 BHK</figcaption></figure>
-        <figure class="project"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Living room with yellow accent chair" loading="lazy"><figcaption>Sunlit Corner · 2 BHK</figcaption></figure>
-        <figure class="project"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Timber-clad modern house" loading="lazy"><figcaption>Timber Courtyard · Villa</figcaption></figure>
-        <figure class="project wide"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" alt="Café interior" loading="lazy"><figcaption>Brew &amp; Co. · Café</figcaption></figure>
-      </div>
+      <div class="pills gallery-filter" id="galleryFilter"></div>
+      <div class="gallery-grid" id="galleryGrid"><p class="rv-empty">Photos of our projects are coming soon. Until then, we can take you to see an ongoing project in person.</p></div>
     </div>
   </section>
+
+  <dialog class="photo-dialog" id="photoDialog" aria-label="Project photo">
+    <button type="button" class="dlg-close" id="closePhoto" aria-label="Close">&times;</button>
+    <img id="photoBig" alt="">
+    <div class="photo-bar">
+      <button type="button" class="round" id="photoPrev" aria-label="Previous photo">←</button>
+      <p id="photoTitle"></p>
+      <button type="button" class="round" id="photoNext" aria-label="Next photo">→</button>
+    </div>
+  </dialog>
 
   <!-- ============ PROJECT VISIT ============ -->
   <section class="section visit" id="visit">
     <div class="container visit-grid">
-      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Modern office interior" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80" alt="Living room interior" loading="lazy">
       <div class="visit-info">
         <h2>See our ongoing projects</h2>
-        <p>We take you to homes and offices we are working on now, so you can see the materials, finishes and workmanship in person before you decide.</p>
+        <p>We take you to homes we are working on now, so you can see the materials, finishes and workmanship in person before you decide.</p>
         <ul>
           <li><span>Phone</span><a href="tel:+917339419037">+91 73394 19037</a></li>
           <li><span>Email</span><a href="mailto:deeauraarchstudio@gmail.com">deeauraarchstudio@gmail.com</a></li>
         </ul>
         <a href="#lead" class="btn btn-dark js-quote" data-note="I would like to visit an ongoing project">Schedule a Project Visit</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ JOURNEY ============ -->
-  <section class="section journey" id="journey">
-    <div class="container center">
-      <h2>Your home interior journey: simple and hassle-free</h2>
-      <ol class="steps">
-        <li><span class="ic">1</span><strong>Meet a designer</strong><small>Free consultation</small></li>
-        <li><span class="ic">2</span><strong>Design &amp; 3D</strong><small>See it before it's built</small></li>
-        <li><span class="ic">3</span><strong>Book &amp; finalise</strong><small>Fixed, transparent quote</small></li>
-        <li><span class="ic">4</span><strong>Execution</strong><small>Factory-made, site-installed</small></li>
-        <li><span class="ic">5</span><strong>Move in</strong><small>Handover &amp; after-care</small></li>
-      </ol>
-      <a href="#lead" class="btn btn-dark js-quote">Book Free Consultation</a>
     </div>
   </section>
 
@@ -428,7 +384,6 @@
               <option>Modular kitchen</option>
               <option>Wardrobes</option>
               <option>Renovation</option>
-              <option>Office / Commercial</option>
             </select>
           </label>
           <label>Area / City<input type="text" name="rcity" placeholder="e.g. Avadi"></label>
@@ -524,6 +479,7 @@
         <a href="#budget">Designs</a>
         <a href="#offering">Offering</a>
         <a href="#estimate">Cost Estimator</a>
+        <a href="#gallery">Gallery</a>
         <a href="#faq">FAQs</a>
       </div>
       <div>
@@ -534,7 +490,7 @@
       </div>
       <div>
         <h4>Follow</h4>
-        <a href="#">Instagram</a>
+        <a href="https://www.instagram.com/deeaura2024" target="_blank" rel="noopener">Instagram</a>
         <!-- Add the page address in href, then move these two lines out of this comment
         <a href="">Pinterest</a>
         <a href="">YouTube</a>
@@ -555,7 +511,8 @@
     <a href="#lead" class="btn btn-primary js-quote">Get Free Quote</a>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/gallery.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
