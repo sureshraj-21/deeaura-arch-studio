@@ -184,13 +184,14 @@ em { font-style: italic; }
 .calc-result .btn { margin-top: 10px; }
 
 /* ===== Project gallery ===== */
-.gallery-filter { margin-bottom: 22px; }
-.gallery-filter:empty { display: none; }
-.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 860px) { .gallery-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+.project:disabled { cursor: default; background: var(--sage-soft); }
+.project small { display: block; font-weight: 500; font-size: .7rem; color: var(--muted); }
 .project { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; position: relative; border-radius: var(--r); overflow: hidden; background: var(--sand); }
 .project img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .project:hover img { transform: scale(1.04); }
-.project span { position: absolute; max-width: calc(100% - 28px); text-align: left; left: 14px; bottom: 14px; background: rgba(255,255,255,.94); color: var(--dark); font-size: .8rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+.project span { position: absolute; max-width: calc(100% - 28px); text-align: left; left: 14px; bottom: 14px; background: rgba(255,255,255,.94); color: var(--dark); font-size: .8rem; font-weight: 600; padding: 7px 14px; border-radius: 14px; }
 
 /* ===== Studio visit ===== */
 .visit { background: var(--white); border-radius: 40px; margin: 0 12px; }
