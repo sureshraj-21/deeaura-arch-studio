@@ -269,15 +269,15 @@
   });
 
   // ---------- Cost estimator ----------
-  // Indicative ranges in lakhs (₹). Adjust these to match your real pricing.
-  // The estimate adds up every item the visitor chooses.
-  const RATES = {
-    kitchen:  { medium: [1.5, 2.2],   high: [2.5, 3.5],   premium: [4.0, 6.0] },   // for 1 BHK, +15% per extra bedroom
-    wardrobe: { medium: [0.6, 0.9],   high: [0.9, 1.3],   premium: [1.5, 2.2] },   // per bedroom
-    living:   { medium: [0.35, 0.4],  high: [0.4, 0.55],  premium: [0.55, 0.65] }, // per bedroom
-    ceiling:  { medium: [0.25, 0.3],  high: [0.3, 0.4],   premium: [0.4, 0.45] },  // per bedroom
-    painting: { medium: [0.15, 0.2],  high: [0.17, 0.25], premium: [0.25, 0.3] },  // per bedroom
+  // Starting budget in lakhs (₹) for a full home, by home size (BHK) and package.
+  const BUDGET = {
+    1: { medium: 2.5, high: 3, premium: 4 },
+    2: { medium: 4, high: 5, premium: 6.5 },
+    3: { medium: 6, high: 7, premium: 8 },
+    4: { medium: 8, high: 9.5, premium: 12 },
   };
+  // How much of the full-home budget each item takes. The five shares add up to 1.
+  const SHARE = { kitchen: 0.38, wardrobe: 0.28, living: 0.15, ceiling: 0.12, painting: 0.07 };
   const fmt = (l) => (l >= 1 ? `₹${(Math.round(l * 10) / 10).toString()}L` : `₹${Math.round(l * 100)}K`);
   const calcVal = (k) => $(`.pills[data-calc="${k}"] .pill.active`).dataset.val;
   const updateCalc = () => {
@@ -287,20 +287,14 @@
     const needs = $$('.pills[data-calc="needs"] .pill.active');
     const names = needs.map((p) => p.textContent.trim()).join(", ");
     const size = Number(calcVal("size"));
-    let low = 0;
-    let high = 0;
-    needs.forEach((p) => {
-      const [lo, hi] = RATES[p.dataset.val][calcVal("pkg")];
-      const mult = p.dataset.val === "kitchen" ? 1 + (size - 1) * 0.15 : size;
-      low += lo * mult;
-      high += hi * mult;
-    });
-    $("#calcRange").textContent = needs.length ? `${fmt(low)} – ${fmt(high)}` : "₹0";
+    const budget = BUDGET[size][calcVal("pkg")];
+    const share = needs.reduce((sum, p) => sum + SHARE[p.dataset.val], 0);
+    const price = fmt(budget * share);
+    $("#calcRange").textContent = needs.length ? price : "₹0";
     $("#calcNote").textContent = needs.length ? `For ${names}. Final cost depends on size, materials and scope.` : "Choose at least one item to see an estimate.";
-
     quote.size = size === 4 ? "4+ BHK" : `${size} BHK`;
-    quote.scope = !needs.length || needs.length === Object.keys(RATES).length ? "Full interiors" : names;
-    quote.note = needs.length ? `Website estimate for ${names}, ${picked("size")}, ${picked("pkg")}: ${$("#calcRange").textContent}` : "";
+    quote.scope = !needs.length || needs.length === Object.keys(SHARE).length ? "Full interiors" : names;
+    quote.note = needs.length ? `Website estimate for ${names}, ${picked("size")}, ${picked("pkg")}: starting at ${price}` : "";
   };
   $(".calc").addEventListener("change", updateCalc);
   updateCalc();
