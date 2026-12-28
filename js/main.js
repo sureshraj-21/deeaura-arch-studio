@@ -19,7 +19,7 @@
       lastTry = { content, id: Date.now().toString(36) + Math.random().toString(36).slice(2) };
     }
     const abort = new AbortController();
-    const timer = setTimeout(() => abort.abort(), 30000);
+    const timer = setTimeout(() => abort.abort(), 45000);
     try {
       // A plain-text body, because Apps Script does not support the browser's CORS preflight
       const body = JSON.stringify({ ...data, id: lastTry.id });
@@ -357,7 +357,13 @@
       grid.innerHTML = `<p class="rv-empty">Reviews could not be loaded right now.</p>`;
     }
   };
-  loadReviews();
+  // Ask for the reviews only when the visitor scrolls near them, so the page itself opens fast
+  const reviewsNear = new IntersectionObserver((entries) => {
+    if (!entries.some((en) => en.isIntersecting)) return;
+    reviewsNear.disconnect();
+    loadReviews();
+  }, { rootMargin: "1200px" });
+  reviewsNear.observe(grid);
 
   // ---------- Reviews: write-a-review popup ----------
   const dialog = $("#reviewDialog");
