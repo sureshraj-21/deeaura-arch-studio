@@ -107,6 +107,8 @@ em { font-style: italic; }
 .lead-card label.check { display: flex; align-items: center; gap: 8px; font-size: .82rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .check input { accent-color: var(--clay); width: 16px; height: 16px; }
 .q { font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--dark); margin-bottom: -6px; }
+.opt-group { display: grid; gap: inherit; }
+.opt-group[hidden], .pills[hidden] { display: none; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { padding: 8px 14px; border: 1px solid var(--line); border-radius: 40px; font-size: .82rem; background: var(--white); transition: all .2s; }
 .pill:hover { border-color: var(--clay); }
@@ -169,6 +171,7 @@ em { font-style: italic; }
 .estimate h2 { color: var(--white); }
 .estimate .lead { color: #b9c4b8; }
 .calc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; margin-top: 40px; }
+.q-hint { font-weight: 400; opacity: .75; margin-left: 6px; }
 .calc-inputs { display: grid; gap: 14px; align-content: start; }
 .estimate .q { color: var(--white); margin: 8px 0 -4px; font-size: .9rem; }
 .pills.light .pill { background: transparent; border-color: rgba(255,255,255,.25); color: #e6ece4; padding: 10px 18px; }
@@ -238,6 +241,11 @@ em { font-style: italic; }
 .stars button:hover { transform: scale(1.12); }
 .stars button.on { color: var(--clay); }
 .rv-body .form-error { margin: -4px 0 0; }
+.more-list { display: grid; gap: 10px; padding: 16px 18px; background: var(--cream); border-radius: 16px; font-size: .9rem; }
+.more-list div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; }
+.more-list dt { color: var(--muted); }
+.more-list dd { margin: 0; color: var(--dark); font-weight: 600; }
+.more-list[hidden], .more-list [hidden], .rv-body .btn[hidden] { display: none; }
 .rv-done { display: none; text-align: center; padding: 16px 0 4px; }
 .rv-done p { color: var(--muted); margin-top: 6px; font-size: .92rem; }
 .sent .rv-body { display: none; }
