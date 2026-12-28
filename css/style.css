@@ -75,7 +75,10 @@ em { font-style: italic; }
 
 /* ===== Hero ===== */
 .hero { position: relative; padding: 72px 0 84px; color: var(--white); overflow: hidden; }
-.hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,54,45,.86) 0%, rgba(52,66,58,.6) 50%, rgba(52,66,58,.25) 100%), url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80") center/cover, var(--sage-deep); }
+/* Large background photos: phones download the smaller size */
+:root { --hero-photo: url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=65"); --cta-photo: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=60"); }
+@media (max-width: 760px) { :root { --hero-photo: url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=60"); --cta-photo: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=55"); } }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,54,45,.86) 0%, rgba(52,66,58,.6) 50%, rgba(52,66,58,.25) 100%), var(--hero-photo) center/cover, var(--sage-deep); }
 .hero { border-radius: 0 0 40px 40px; }
 .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; min-height: 520px; }
 .hero h1 { color: var(--white); margin-bottom: 20px; }
@@ -264,7 +267,7 @@ details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 details p { padding: 0 0 20px; color: var(--muted); font-size: .94rem; }
 
 /* ===== CTA banner ===== */
-.cta-banner { background: linear-gradient(90deg, rgba(168,83,45,.92), rgba(200,105,63,.72)), url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80") center/cover, var(--clay); padding: 72px 0; color: var(--white); border-radius: 40px; margin: 24px 12px; }
+.cta-banner { background: linear-gradient(90deg, rgba(168,83,45,.92), rgba(200,105,63,.72)), var(--cta-photo) center/cover, var(--clay); padding: 72px 0; color: var(--white); border-radius: 40px; margin: 24px 12px; }
 .cta-banner .btn-primary { background: var(--white); color: var(--clay-dark); box-shadow: none; }
 .cta-banner .btn-primary:hover { background: var(--sage-deep); color: var(--white); }
 .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
