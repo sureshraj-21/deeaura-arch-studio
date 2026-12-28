@@ -300,65 +300,52 @@
   updateCalc();
 
   // ---------- Project gallery ----------
-  const photos = window.GALLERY || [];
-  if (photos.length) {
-    const gGrid = $("#galleryGrid");
-    const filter = $("#galleryFilter");
-    const photoDialog = $("#photoDialog");
-    let shown = photos;
-    let current = 0;
-    const src = (p) => `images/projects/${encodeURIComponent(p.file)}`;
-
-    const showPhotos = () => {
-      gGrid.replaceChildren(...shown.map((p, i) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "project";
-        const img = document.createElement("img");
-        img.src = src(p);
-        img.alt = p.title;
-        img.loading = "lazy";
-        const caption = document.createElement("span");
-        caption.textContent = p.title;
-        card.append(img, caption);
-        card.addEventListener("click", () => { openPhoto(i); photoDialog.showModal(); });
-        return card;
-      }));
-    };
-    const openPhoto = (i) => {
-      current = (i + shown.length) % shown.length;
-      $("#photoBig").src = src(shown[current]);
-      $("#photoBig").alt = shown[current].title;
-      $("#photoTitle").textContent = shown[current].title;
-    };
-    $("#photoPrev").addEventListener("click", () => openPhoto(current - 1));
-    $("#photoNext").addEventListener("click", () => openPhoto(current + 1));
-    $("#closePhoto").addEventListener("click", () => photoDialog.close());
-    photoDialog.addEventListener("click", (e) => { if (e.target === photoDialog) photoDialog.close(); });
-    photoDialog.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") openPhoto(current - 1);
-      if (e.key === "ArrowRight") openPhoto(current + 1);
-    });
-
-    // Filter buttons, only when there is more than one type of project
-    const types = [...new Set(photos.map((p) => p.type))];
-    if (types.length > 1) {
-      ["All", ...types].forEach((type, i) => {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = i ? "pill" : "pill active";
-        pill.textContent = type;
-        filter.append(pill);
+  const photoDialog = $("#photoDialog");
+  let album = null; // the category that is open
+  let current = 0;
+  const photoSrc = (cat, i) => `images/projects/${cat.folder}/${encodeURIComponent(cat.photos[i])}`;
+  const showPhoto = (i) => {
+    const total = album.photos.length;
+    current = (i + total) % total;
+    $("#photoBig").src = photoSrc(album, current);
+    $("#photoBig").alt = `${album.name}, photo ${current + 1}`;
+    $("#photoTitle").textContent = total > 1 ? `${album.name} · ${current + 1} / ${total}` : album.name;
+  };
+  $("#galleryGrid").append(...window.GALLERY.map((cat) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "project";
+    const label = document.createElement("span");
+    const count = document.createElement("small");
+    label.append(cat.name, count);
+    if (cat.photos.length) {
+      const img = document.createElement("img");
+      img.src = photoSrc(cat, 0);
+      img.alt = "";
+      img.loading = "lazy";
+      card.append(img);
+      count.textContent = cat.photos.length === 1 ? "1 photo" : `${cat.photos.length} photos`;
+      card.addEventListener("click", () => {
+        album = cat;
+        $("#photoPrev").hidden = $("#photoNext").hidden = cat.photos.length < 2;
+        showPhoto(0);
+        photoDialog.showModal();
       });
-      filter.addEventListener("change", () => {
-        const type = $(".pill.active", filter).textContent;
-        shown = type === "All" ? photos : photos.filter((p) => p.type === type);
-        showPhotos();
-      });
+    } else {
+      card.disabled = true;
+      count.textContent = "Photos coming soon";
     }
-    showPhotos();
-  }
-  // ---------- Reviews: show approved reviews ----------
+    card.append(label);
+    return card;
+  }));
+  $("#photoPrev").addEventListener("click", () => showPhoto(current - 1));
+  $("#photoNext").addEventListener("click", () => showPhoto(current + 1));
+  $("#closePhoto").addEventListener("click", () => photoDialog.close());
+  photoDialog.addEventListener("click", (e) => { if (e.target === photoDialog) photoDialog.close(); });
+  photoDialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showPhoto(current - 1);
+    if (e.key === "ArrowRight") showPhoto(current + 1);
+  });  // ---------- Reviews: show approved reviews ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const starText = (n) => "★".repeat(n) + "☆".repeat(5 - n);
   const grid = $("#reviewGrid");
