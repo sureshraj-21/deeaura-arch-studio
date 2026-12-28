@@ -54,13 +54,17 @@
     if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
   });
 
-  // ---------- Pill groups (single-select) ----------
+  // ---------- Pill groups (one choice, or several with data-multi) ----------
   $$(".pills").forEach((group) => {
     group.addEventListener("click", (e) => {
       const pill = e.target.closest(".pill");
       if (!pill) return;
-      $$(".pill", group).forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
+      if ("multi" in group.dataset) {
+        pill.setAttribute("aria-pressed", String(pill.classList.toggle("active")));
+      } else {
+        $$(".pill", group).forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+      }
       group.dispatchEvent(new Event("change", { bubbles: true }));
     });
   });
@@ -71,6 +75,7 @@
   const label = $("#stepLabel");
   const error = $("#formError");
   let leadNote = ""; // extra line for the enquiry, set by the button the visitor came from
+  let sentLead = null; // the last enquiry sent from this page
 
   const showStep = (n) => {
     $$(".step", form).forEach((s) => s.classList.toggle("active", s.dataset.step === String(n)));
@@ -120,13 +125,13 @@
       phone: "+91" + form.elements["phone"].value,
       whatsapp: form.elements["whatsapp"].checked,
       city: form.elements["city"].value,
-      property: pick("property"),
+      property: `${pick("type")}, ${pick(pick("type") === "Commercial" ? "space" : "size")}`,
       scope: pick("scope"),
       when: pick("when"),
     };
     error.textContent = "";
     setBusy(submitBtn, true);
-    const sent = await sendToStudio({
+    const enquiry = {
       type: "enquiry",
       website: form.elements["website"].value,
       name: lead.name,
@@ -137,34 +142,113 @@
       start: lead.when,
       whatsappUpdates: lead.whatsapp ? "Yes" : "No",
       note: leadNote,
-    });
+    };
+    const sent = await sendToStudio(enquiry);
     setBusy(submitBtn, false);
     if (!sent) { error.textContent = SEND_ERROR; return; } // keep the details so they can retry
+    sentLead = enquiry;
     $("#doneName").textContent = lead.name.split(" ")[0];
     showStep(3);
   });
 
-  // Select the form pill with this text, e.g. selectPill("property", "3 BHK")
+  // Select the form pill with this text, e.g. selectPill("size", "3 BHK")
   const selectPill = (group, text) => {
     const pills = $$(`.pills[data-name="${group}"] .pill`, form);
     const match = pills.find((p) => p.textContent.trim() === text);
     if (match) pills.forEach((p) => p.classList.toggle("active", p === match));
   };
 
-  // "Get Free Quote" buttons → scroll to form and highlight it.
-  // data-property / data-scope preselect the form, data-note is added to the enquiry message.
+  // Homes and commercial spaces have different questions: show only the ones that apply
+  const showFor = (root, commercial) => $$("[data-for]", root).forEach((el) => {
+    el.hidden = (el.dataset.for === "commercial") !== commercial;
+  });
+  const updateFormType = () => showFor(form, $('.pills[data-name="type"] .pill.active', form).textContent === "Commercial");
+  $('.pills[data-name="type"]', form).addEventListener("change", updateFormType);
+
+  // Scrolls to the form and highlights it.
+  // data-type / data-size / data-space / data-scope preselect the form, data-note is added to the enquiry message.
+  const openForm = (btn) => {
+    if ($(".step.active", form).dataset.step === "3") showStep(1); // allow another enquiry
+    // A home size chosen after "Commercial" means the visitor is now asking about a home
+    const type = btn.dataset.type || (btn.dataset.size && $('.pills[data-name="type"] .pill.active', form).textContent === "Commercial" ? "Apartment" : "");
+    if (type) selectPill("type", type);
+    if (btn.dataset.size) selectPill("size", btn.dataset.size);
+    if (btn.dataset.space) selectPill("space", btn.dataset.space);
+    updateFormType();
+    if (btn.dataset.scope) {
+      // A mix chosen in the estimator is not one of the form's own options, so show it as an extra one
+      const custom = $("#customScope");
+      custom.hidden = true;
+      custom.textContent = "";
+      const known = $$('.pills[data-name="scope"] .pill', form).some((p) => p.textContent.trim() === btn.dataset.scope);
+      if (!known) {
+        custom.textContent = btn.dataset.scope;
+        custom.hidden = false;
+      }
+      selectPill("scope", btn.dataset.scope);
+    }
+    leadNote = btn.dataset.note || "";
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+    form.classList.remove("pulse");
+    void form.offsetWidth;
+    form.classList.add("pulse");
+    setTimeout(() => form.elements["name"].focus({ preventScroll: true }), 600);
+  };
+
+  // After the first enquiry, the same buttons open a popup in place and reuse the visitor's details.
+  const more = $("#moreDialog");
+  const moreForm = $("#moreForm");
+  let moreBtn = null;
+  let moreRequest = null; // null when the button is a general "Get Free Quote"
+  const openMore = (btn) => {
+    const { type, size, space, scope, note } = btn.dataset;
+    moreBtn = btn;
+    moreRequest = null;
+    if (type || size || scope || note) {
+      const lastType = sentLead.property.split(",")[0];
+      const homeType = type || (lastType === "Commercial" ? "Apartment" : lastType);
+      let property = sentLead.property;
+      if (size) property = `${homeType}, ${size}`;
+      else if (type) property = space ? `${type}, ${space}` : type;
+      moreRequest = { ...sentLead, property, requirement: scope || sentLead.requirement, note: note || "" };
+    }
+    moreForm.classList.remove("sent");
+    $("#moreError").textContent = "";
+    $("#moreTitle").textContent = moreRequest ? "Send this request too?" : "We already have your enquiry";
+    $("#moreText").textContent = moreRequest
+      ? `We will use the details you gave, ${sentLead.name}.`
+      : "Our designer will call you soon. Do you need a quote for something else?";
+    $("#moreList").hidden = !moreRequest;
+    $("#moreSend").hidden = !moreRequest;
+    $("#moreEdit").textContent = moreRequest ? "Change details" : "Start another enquiry";
+    if (moreRequest) {
+      $("#moreProperty").textContent = moreRequest.property;
+      $("#moreNeed").textContent = moreRequest.requirement;
+      $("#moreNote").textContent = moreRequest.note;
+      $("#moreNoteRow").hidden = !moreRequest.note;
+    }
+    more.showModal();
+  };
+  $("#closeMore").addEventListener("click", () => more.close());
+  more.addEventListener("click", (e) => { if (e.target === more) more.close(); });
+  $("#moreEdit").addEventListener("click", () => { more.close(); openForm(moreBtn); });
+  moreForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const sendBtn = $("#moreSend");
+    if (!moreRequest || sendBtn.disabled) return;
+    $("#moreError").textContent = "";
+    setBusy(sendBtn, true);
+    const sent = await sendToStudio(moreRequest);
+    setBusy(sendBtn, false);
+    if (!sent) { $("#moreError").textContent = SEND_ERROR; return; }
+    moreForm.classList.add("sent");
+  });
+
   $$(".js-quote").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
-      if ($(".step.active", form).dataset.step === "3") showStep(1); // allow another enquiry
-      if (btn.dataset.property) selectPill("property", btn.dataset.property);
-      if (btn.dataset.scope) selectPill("scope", btn.dataset.scope);
-      leadNote = btn.dataset.note || "";
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
-      form.classList.remove("pulse");
-      void form.offsetWidth;
-      form.classList.add("pulse");
-      setTimeout(() => form.elements["name"].focus({ preventScroll: true }), 600);
+      if (sentLead) openMore(btn);
+      else openForm(btn);
     });
   });
 
@@ -200,32 +284,50 @@
 
   // ---------- Cost estimator ----------
   // Indicative ranges in lakhs (₹). Adjust these to match your real pricing.
+  // The estimate adds up every item the visitor chooses. Commercial spaces get a custom quote instead.
   const RATES = {
-    home:     { essential: [2.2, 3.0], premium: [3.2, 4.5], luxe: [5.0, 7.0] }, // per BHK
-    kitchen:  { essential: [1.5, 2.2], premium: [2.5, 3.5], luxe: [4.0, 6.0] }, // flat
-    wardrobe: { essential: [0.6, 0.9], premium: [0.9, 1.3], luxe: [1.5, 2.2] }, // per bedroom
-  };
-  const NOTES = {
-    home: "Covers modular kitchen, wardrobes, living & dining, false ceiling and painting.",
-    kitchen: "Includes cabinets, countertop, hardware and installation.",
-    wardrobe: "One wardrobe per bedroom, with fittings and installation.",
+    kitchen:  { essential: [1.5, 2.2],   premium: [2.5, 3.5],   luxe: [4.0, 6.0] },   // for 1 BHK, +15% per extra bedroom
+    wardrobe: { essential: [0.6, 0.9],   premium: [0.9, 1.3],   luxe: [1.5, 2.2] },   // per bedroom
+    living:   { essential: [0.35, 0.4],  premium: [0.4, 0.55],  luxe: [0.55, 0.65] }, // per bedroom
+    ceiling:  { essential: [0.25, 0.3],  premium: [0.3, 0.4],   luxe: [0.4, 0.45] },  // per bedroom
+    painting: { essential: [0.15, 0.2],  premium: [0.17, 0.25], luxe: [0.25, 0.3] },  // per bedroom
   };
   const fmt = (l) => (l >= 1 ? `₹${(Math.round(l * 10) / 10).toString()}L` : `₹${Math.round(l * 100)}K`);
   const calcVal = (k) => $(`.pills[data-calc="${k}"] .pill.active`).dataset.val;
   const updateCalc = () => {
-    const scope = calcVal("scope");
-    const size = Number(calcVal("size"));
-    const [lo, hi] = RATES[scope][calcVal("pkg")];
-    const mult = scope === "kitchen" ? 1 + (size - 1) * 0.15 : size;
-    $("#calcRange").textContent = `${fmt(lo * mult)} – ${fmt(hi * mult)}`;
-    $("#calcNote").textContent = NOTES[scope];
-
-    // Carry the chosen options into the enquiry form when "Get Exact Quote" is clicked
     const picked = (k) => $(`.pills[data-calc="${k}"] .pill.active`).textContent.trim();
-    const quote = $("#calcQuote").dataset;
-    quote.property = size === 4 ? "4+ BHK / Villa" : `${size} BHK`;
-    quote.scope = { home: "Full interiors", kitchen: "Modular kitchen", wardrobe: "Wardrobes" }[scope];
-    quote.note = `Website estimate for ${picked("scope")}, ${picked("size")}, ${picked("pkg")}: ${$("#calcRange").textContent}`;
+    const quote = $("#calcQuote").dataset; // carried into the enquiry form by "Get Exact Quote"
+    const commercial = calcVal("type") === "commercial";
+    showFor($(".calc"), commercial);
+    quote.type = picked("type");
+    if (commercial) {
+      const items = $$('.pills[data-calc="shopNeeds"] .pill.active').map((p) => p.textContent.trim()).join(", ");
+      $("#calcRange").textContent = "Custom quote";
+      $("#calcNote").textContent = items ? `For ${items}. We visit your space, then share an exact price.` : "Choose at least one item for your quote.";
+      delete quote.size;
+      quote.space = picked("space");
+      quote.scope = items || "Full interiors";
+      quote.note = "Asked for a custom quote from the website estimator";
+      return;
+    }
+    delete quote.space;
+    const needs = $$('.pills[data-calc="needs"] .pill.active');
+    const names = needs.map((p) => p.textContent.trim()).join(", ");
+    const size = Number(calcVal("size"));
+    let low = 0;
+    let high = 0;
+    needs.forEach((p) => {
+      const [lo, hi] = RATES[p.dataset.val][calcVal("pkg")];
+      const mult = p.dataset.val === "kitchen" ? 1 + (size - 1) * 0.15 : size;
+      low += lo * mult;
+      high += hi * mult;
+    });
+    $("#calcRange").textContent = needs.length ? `${fmt(low)} – ${fmt(high)}` : "₹0";
+    $("#calcNote").textContent = needs.length ? `For ${names}. Final cost depends on size, materials and scope.` : "Choose at least one item to see an estimate.";
+
+    quote.size = size === 4 ? "4+ BHK" : `${size} BHK`;
+    quote.scope = !needs.length || needs.length === Object.keys(RATES).length ? "Full interiors" : names;
+    quote.note = needs.length ? `Website estimate for ${names}, ${picked("size")}, ${picked("pkg")}: ${$("#calcRange").textContent}` : "";
   };
   $(".calc").addEventListener("change", updateCalc);
   updateCalc();
