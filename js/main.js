@@ -125,7 +125,7 @@
       phone: "+91" + form.elements["phone"].value,
       whatsapp: form.elements["whatsapp"].checked,
       city: form.elements["city"].value,
-      property: `${pick("type")}, ${pick(pick("type") === "Commercial" ? "space" : "size")}`,
+      property: `${pick("type")}, ${pick("size")}`,
       scope: pick("scope"),
       when: pick("when"),
     };
@@ -158,23 +158,12 @@
     if (match) pills.forEach((p) => p.classList.toggle("active", p === match));
   };
 
-  // Homes and commercial spaces have different questions: show only the ones that apply
-  const showFor = (root, commercial) => $$("[data-for]", root).forEach((el) => {
-    el.hidden = (el.dataset.for === "commercial") !== commercial;
-  });
-  const updateFormType = () => showFor(form, $('.pills[data-name="type"] .pill.active', form).textContent === "Commercial");
-  $('.pills[data-name="type"]', form).addEventListener("change", updateFormType);
-
   // Scrolls to the form and highlights it.
-  // data-type / data-size / data-space / data-scope preselect the form, data-note is added to the enquiry message.
+  // data-type / data-size / data-scope preselect the form, data-note is added to the enquiry message.
   const openForm = (btn) => {
     if ($(".step.active", form).dataset.step === "3") showStep(1); // allow another enquiry
-    // A home size chosen after "Commercial" means the visitor is now asking about a home
-    const type = btn.dataset.type || (btn.dataset.size && $('.pills[data-name="type"] .pill.active', form).textContent === "Commercial" ? "Apartment" : "");
-    if (type) selectPill("type", type);
+    if (btn.dataset.type) selectPill("type", btn.dataset.type);
     if (btn.dataset.size) selectPill("size", btn.dataset.size);
-    if (btn.dataset.space) selectPill("space", btn.dataset.space);
-    updateFormType();
     if (btn.dataset.scope) {
       // A mix chosen in the estimator is not one of the form's own options, so show it as an extra one
       const custom = $("#customScope");
@@ -201,15 +190,12 @@
   let moreBtn = null;
   let moreRequest = null; // null when the button is a general "Get Free Quote"
   const openMore = (btn) => {
-    const { type, size, space, scope, note } = btn.dataset;
+    const { type, size, scope, note } = btn.dataset;
     moreBtn = btn;
     moreRequest = null;
     if (type || size || scope || note) {
-      const lastType = sentLead.property.split(",")[0];
-      const homeType = type || (lastType === "Commercial" ? "Apartment" : lastType);
-      let property = sentLead.property;
-      if (size) property = `${homeType}, ${size}`;
-      else if (type) property = space ? `${type}, ${space}` : type;
+      const [lastType, lastSize] = sentLead.property.split(", ");
+      const property = `${type || lastType}, ${size || lastSize}`;
       moreRequest = { ...sentLead, property, requirement: scope || sentLead.requirement, note: note || "" };
     }
     moreForm.classList.remove("sent");
@@ -284,33 +270,20 @@
 
   // ---------- Cost estimator ----------
   // Indicative ranges in lakhs (₹). Adjust these to match your real pricing.
-  // The estimate adds up every item the visitor chooses. Commercial spaces get a custom quote instead.
+  // The estimate adds up every item the visitor chooses.
   const RATES = {
-    kitchen:  { essential: [1.5, 2.2],   premium: [2.5, 3.5],   luxe: [4.0, 6.0] },   // for 1 BHK, +15% per extra bedroom
-    wardrobe: { essential: [0.6, 0.9],   premium: [0.9, 1.3],   luxe: [1.5, 2.2] },   // per bedroom
-    living:   { essential: [0.35, 0.4],  premium: [0.4, 0.55],  luxe: [0.55, 0.65] }, // per bedroom
-    ceiling:  { essential: [0.25, 0.3],  premium: [0.3, 0.4],   luxe: [0.4, 0.45] },  // per bedroom
-    painting: { essential: [0.15, 0.2],  premium: [0.17, 0.25], luxe: [0.25, 0.3] },  // per bedroom
+    kitchen:  { medium: [1.5, 2.2],   high: [2.5, 3.5],   premium: [4.0, 6.0] },   // for 1 BHK, +15% per extra bedroom
+    wardrobe: { medium: [0.6, 0.9],   high: [0.9, 1.3],   premium: [1.5, 2.2] },   // per bedroom
+    living:   { medium: [0.35, 0.4],  high: [0.4, 0.55],  premium: [0.55, 0.65] }, // per bedroom
+    ceiling:  { medium: [0.25, 0.3],  high: [0.3, 0.4],   premium: [0.4, 0.45] },  // per bedroom
+    painting: { medium: [0.15, 0.2],  high: [0.17, 0.25], premium: [0.25, 0.3] },  // per bedroom
   };
   const fmt = (l) => (l >= 1 ? `₹${(Math.round(l * 10) / 10).toString()}L` : `₹${Math.round(l * 100)}K`);
   const calcVal = (k) => $(`.pills[data-calc="${k}"] .pill.active`).dataset.val;
   const updateCalc = () => {
     const picked = (k) => $(`.pills[data-calc="${k}"] .pill.active`).textContent.trim();
     const quote = $("#calcQuote").dataset; // carried into the enquiry form by "Get Exact Quote"
-    const commercial = calcVal("type") === "commercial";
-    showFor($(".calc"), commercial);
     quote.type = picked("type");
-    if (commercial) {
-      const items = $$('.pills[data-calc="shopNeeds"] .pill.active').map((p) => p.textContent.trim()).join(", ");
-      $("#calcRange").textContent = "Custom quote";
-      $("#calcNote").textContent = items ? `For ${items}. We visit your space, then share an exact price.` : "Choose at least one item for your quote.";
-      delete quote.size;
-      quote.space = picked("space");
-      quote.scope = items || "Full interiors";
-      quote.note = "Asked for a custom quote from the website estimator";
-      return;
-    }
-    delete quote.space;
     const needs = $$('.pills[data-calc="needs"] .pill.active');
     const names = needs.map((p) => p.textContent.trim()).join(", ");
     const size = Number(calcVal("size"));
@@ -332,6 +305,65 @@
   $(".calc").addEventListener("change", updateCalc);
   updateCalc();
 
+  // ---------- Project gallery ----------
+  const photos = window.GALLERY || [];
+  if (photos.length) {
+    const gGrid = $("#galleryGrid");
+    const filter = $("#galleryFilter");
+    const photoDialog = $("#photoDialog");
+    let shown = photos;
+    let current = 0;
+    const src = (p) => `images/projects/${encodeURIComponent(p.file)}`;
+
+    const showPhotos = () => {
+      gGrid.replaceChildren(...shown.map((p, i) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "project";
+        const img = document.createElement("img");
+        img.src = src(p);
+        img.alt = p.title;
+        img.loading = "lazy";
+        const caption = document.createElement("span");
+        caption.textContent = p.title;
+        card.append(img, caption);
+        card.addEventListener("click", () => { openPhoto(i); photoDialog.showModal(); });
+        return card;
+      }));
+    };
+    const openPhoto = (i) => {
+      current = (i + shown.length) % shown.length;
+      $("#photoBig").src = src(shown[current]);
+      $("#photoBig").alt = shown[current].title;
+      $("#photoTitle").textContent = shown[current].title;
+    };
+    $("#photoPrev").addEventListener("click", () => openPhoto(current - 1));
+    $("#photoNext").addEventListener("click", () => openPhoto(current + 1));
+    $("#closePhoto").addEventListener("click", () => photoDialog.close());
+    photoDialog.addEventListener("click", (e) => { if (e.target === photoDialog) photoDialog.close(); });
+    photoDialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") openPhoto(current - 1);
+      if (e.key === "ArrowRight") openPhoto(current + 1);
+    });
+
+    // Filter buttons, only when there is more than one type of project
+    const types = [...new Set(photos.map((p) => p.type))];
+    if (types.length > 1) {
+      ["All", ...types].forEach((type, i) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = i ? "pill" : "pill active";
+        pill.textContent = type;
+        filter.append(pill);
+      });
+      filter.addEventListener("change", () => {
+        const type = $(".pill.active", filter).textContent;
+        shown = type === "All" ? photos : photos.filter((p) => p.type === type);
+        showPhotos();
+      });
+    }
+    showPhotos();
+  }
   // ---------- Reviews: show approved reviews ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const starText = (n) => "★".repeat(n) + "☆".repeat(5 - n);
