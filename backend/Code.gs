@@ -19,7 +19,7 @@ const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzuAH0J5Kxkk7SteFct
 const WHATSAPP_TO = "917339419037"; // the studio's number, which receives the enquiries
 const WHATSAPP_TEMPLATE = "website_enquiry"; // approved in WhatsApp Manager, language English
 const WHATSAPP_FIELDS = ["name", "phone", "city", "property", "requirement", "start"]; // {{1}} to {{6}}
-const MAX_PER_HOUR = 60; // stops spam from flooding the studio
+const MAX_PER_HOUR = 200; // stops spam from flooding the studio
 const REVIEWS_ON_SITE = 12; // newest approved reviews shown on the website
 
 const FORMS = {
@@ -58,10 +58,17 @@ function handle_(data) {
   const key = isReview ? Utilities.getUuid() : ""; // secret part of the approve link
   const cache = CacheService.getScriptCache();
   const id = "id_" + clean_(data.id).slice(0, 60);
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  let row = 0;
+  let saved = false;
+  let row = 0; // stays 0 when the row number is not certain
   let sheet = null;
+  try {
+    sheet = getSheet_(form);
+  } catch (err) {
+    console.error("Sheet: " + err);
+  }
+  // Many people can submit together. Waiting for a turn is best, but nobody is refused if it takes too long.
+  const lock = LockService.getScriptLock();
+  const myTurn = lock.tryLock(20000);
   try {
     if (data.id && cache.get(id)) return { ok: true }; // the same form sent twice
 
@@ -71,18 +78,18 @@ function handle_(data) {
     cache.put(hour, String(count + 1), 3600);
 
     try {
-      sheet = getSheet_(form);
       // The leading ' makes Sheets keep the value as plain text, never a formula.
       sheet.appendRow([new Date()].concat(values.map((v) => "'" + v), isReview ? ["", "Pending", key] : ["", ""]));
-      row = sheet.getLastRow();
+      saved = true;
+      if (myTurn) row = sheet.getLastRow();
     } catch (err) {
       console.error("Sheet: " + err);
     }
     // A review must be in the Sheet to be approved later. An enquiry can still go by email alone.
-    if (isReview && !row) return { ok: false, error: "not_saved" };
+    if (isReview && !saved) return { ok: false, error: "not_saved" };
     if (data.id) cache.put(id, "1", 3600);
   } finally {
-    lock.releaseLock();
+    if (myTurn) lock.releaseLock();
   }
 
   const whatsapp = isReview ? "" : sendWhatsApp_(form, values);
@@ -98,7 +105,7 @@ function handle_(data) {
     if (!isReview) sheet.getRange(row, values.length + 3).setValue(whatsapp);
   }
 
-  const ok = row > 0 || email === "Sent" || whatsapp === "Sent";
+  const ok = saved || email === "Sent" || whatsapp === "Sent";
   if (!ok && data.id) cache.remove(id); // nothing got through, so allow a retry
   return { ok: ok };
 }
@@ -178,7 +185,7 @@ function sendEmail_(form, values, key, whatsapp) {
 
 // ---------- Reviews: list for the website, and the approve page ----------
 function doGet(e) {
-  if (e.parameter.action === "reviews") return reply_({ ok: true, reviews: approvedReviews_() });
+  if (e.parameter.action === "reviews") return reply_({ ok: true, reviews: cachedReviews_() });
   if (e.parameter.review) return approvePage_(e.parameter.review);
   return ContentService.createTextOutput("Deeaura Arch Studio website forms");
 }
@@ -202,6 +209,20 @@ function approvedReviews_() {
     .slice(-REVIEWS_ON_SITE)
     .reverse()
     .map((r) => ({ rating: r.rating, name: r.name, project: r.project, city: r.city, text: r.text }));
+}
+
+// Keeps the list for 10 minutes, so many visitors at once do not each read the Sheet.
+function cachedReviews_() {
+  const cache = CacheService.getScriptCache();
+  const kept = cache.get("reviews");
+  if (kept) return JSON.parse(kept);
+  const reviews = approvedReviews_();
+  try {
+    cache.put("reviews", JSON.stringify(reviews), 600);
+  } catch (err) {
+    console.error("Cache: " + err);
+  }
+  return reviews;
 }
 
 function findReview_(key) {
@@ -245,6 +266,8 @@ function decideReview(key, approve) {
     const found = findReview_(key);
     if (!found.review) return "Review not found.";
     found.sheet.getRange(found.review.row, 8).setValue(approve === true ? "Approved" : "Rejected");
+    SpreadsheetApp.flush();
+    CacheService.getScriptCache().remove("reviews"); // the website shows the change at once
     return approve === true ? "Approved. It is now on your website." : "Rejected. It is not on your website.";
   } finally {
     lock.releaseLock();
