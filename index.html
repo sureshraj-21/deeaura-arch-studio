@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deeaura Arch Studio | Home Interiors &amp; Modular Kitchens</title>
-  <meta name="description" content="End-to-end home interiors, modular kitchens and wardrobes by Deeaura Arch Studio. Book a free design consultation.">
+  <meta name="description" content="Interiors for apartments, individual houses and commercial spaces, modular kitchens and wardrobes by Deeaura Arch Studio. Book a free design consultation.">
   <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
   <meta property="og:image" content="images/logo-original.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1>Beautiful interiors, designed around <em>the way you live</em></h1>
-        <p>End-to-end home interiors with transparent pricing, on-time handover and a dedicated designer from day one.</p>
+        <p>End-to-end interiors for apartments, individual houses and commercial spaces, with transparent pricing, on-time handover and a dedicated designer from day one.</p>
       </div>
 
       <form class="lead-card" id="lead" novalidate>
@@ -87,12 +87,28 @@
         <!-- Step 2 -->
         <fieldset class="step" data-step="2">
           <p class="q">Property type</p>
-          <div class="pills" data-name="property">
-            <button type="button" class="pill">1 BHK</button>
-            <button type="button" class="pill active">2 BHK</button>
-            <button type="button" class="pill">3 BHK</button>
-            <button type="button" class="pill">4+ BHK / Villa</button>
-            <button type="button" class="pill">Office / Retail</button>
+          <div class="pills" data-name="type">
+            <button type="button" class="pill active">Apartment</button>
+            <button type="button" class="pill">Individual house</button>
+            <button type="button" class="pill">Commercial</button>
+          </div>
+          <div class="opt-group" data-for="home">
+            <p class="q">Home size</p>
+            <div class="pills" data-name="size">
+              <button type="button" class="pill">1 BHK</button>
+              <button type="button" class="pill active">2 BHK</button>
+              <button type="button" class="pill">3 BHK</button>
+              <button type="button" class="pill">4+ BHK</button>
+            </div>
+          </div>
+          <div class="opt-group" data-for="commercial" hidden>
+            <p class="q">Type of space</p>
+            <div class="pills" data-name="space">
+              <button type="button" class="pill active">Office</button>
+              <button type="button" class="pill">Shop / Showroom</button>
+              <button type="button" class="pill">Café / Restaurant</button>
+              <button type="button" class="pill">Other</button>
+            </div>
           </div>
           <p class="q">What do you need?</p>
           <div class="pills" data-name="scope">
@@ -100,6 +116,7 @@
             <button type="button" class="pill">Modular kitchen</button>
             <button type="button" class="pill">Wardrobes</button>
             <button type="button" class="pill">Renovation</button>
+            <button type="button" class="pill" id="customScope" hidden></button> <!-- filled from the estimator -->
           </div>
           <p class="q">When do you want to start?</p>
           <div class="pills" data-name="when">
@@ -171,17 +188,17 @@
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="2 BHK living room interior" loading="lazy">
           <span class="tag">Starting at ₹3.5L*</span>
-          <div class="b-foot"><h3>2 BHK</h3><a href="#lead" class="arrow js-quote" data-property="2 BHK" data-scope="Full interiors" aria-label="Get a quote for 2 BHK">→</a></div>
+          <div class="b-foot"><h3>2 BHK</h3><a href="#lead" class="arrow js-quote" data-size="2 BHK" data-scope="Full interiors" aria-label="Get a quote for 2 BHK">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=80" alt="3 BHK living room interior" loading="lazy">
           <span class="tag">Starting at ₹4.5L*</span>
-          <div class="b-foot"><h3>3 BHK</h3><a href="#lead" class="arrow js-quote" data-property="3 BHK" data-scope="Full interiors" aria-label="Get a quote for 3 BHK">→</a></div>
+          <div class="b-foot"><h3>3 BHK</h3><a href="#lead" class="arrow js-quote" data-size="3 BHK" data-scope="Full interiors" aria-label="Get a quote for 3 BHK">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="4 BHK master bedroom interior" loading="lazy">
           <span class="tag">Starting at ₹6L*</span>
-          <div class="b-foot"><h3>4 BHK &amp; Villas</h3><a href="#lead" class="arrow js-quote" data-property="4+ BHK / Villa" data-scope="Full interiors" aria-label="Get a quote for 4 BHK">→</a></div>
+          <div class="b-foot"><h3>4 BHK &amp; Villas</h3><a href="#lead" class="arrow js-quote" data-size="4+ BHK" data-scope="Full interiors" aria-label="Get a quote for 4 BHK">→</a></div>
         </article>
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80" alt="Modular kitchen" loading="lazy">
@@ -196,7 +213,7 @@
         <article class="b-card">
           <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Office interior" loading="lazy">
           <span class="tag">Custom quote</span>
-          <div class="b-foot"><h3>Offices &amp; Retail</h3><a href="#lead" class="arrow js-quote" data-property="Office / Retail" data-scope="Full interiors" aria-label="Get a quote for commercial interiors">→</a></div>
+          <div class="b-foot"><h3>Offices &amp; Retail</h3><a href="#lead" class="arrow js-quote" data-type="Commercial" data-scope="Full interiors" aria-label="Get a quote for commercial interiors">→</a></div>
         </article>
       </div>
       <div class="carousel-foot">
@@ -257,28 +274,54 @@
     <div class="container">
       <div class="center">
         <h2>Get an instant estimate</h2>
-        <p class="lead">Answer three quick questions to see an approximate budget for your home.</p>
+        <p class="lead">Choose what you need to see an approximate budget.</p>
       </div>
       <div class="calc">
         <div class="calc-inputs">
-          <p class="q">1. What are you designing?</p>
-          <div class="pills light" data-calc="scope">
-            <button type="button" class="pill active" data-val="home">Full home</button>
-            <button type="button" class="pill" data-val="kitchen">Kitchen</button>
-            <button type="button" class="pill" data-val="wardrobe">Wardrobes</button>
+          <p class="q">1. Property type</p>
+          <div class="pills light" data-calc="type">
+            <button type="button" class="pill active" data-val="home">Apartment</button>
+            <button type="button" class="pill" data-val="home">Individual house</button>
+            <button type="button" class="pill" data-val="commercial">Commercial</button>
           </div>
-          <p class="q">2. Home size</p>
+          <p class="q" id="needsLabel">2. What do you need? <span class="q-hint">Choose all that apply</span></p>
+          <div class="pills light" data-calc="shopNeeds" data-for="commercial" data-multi role="group" aria-labelledby="needsLabel" hidden>
+            <button type="button" class="pill active" aria-pressed="true">Furniture &amp; storage</button>
+            <button type="button" class="pill" aria-pressed="false">False ceiling</button>
+            <button type="button" class="pill" aria-pressed="false">Lighting &amp; electrical</button>
+            <button type="button" class="pill" aria-pressed="false">Flooring</button>
+            <button type="button" class="pill" aria-pressed="false">Painting</button>
+          </div>
+          <div class="pills light" data-calc="needs" data-for="home" data-multi role="group" aria-labelledby="needsLabel">
+            <button type="button" class="pill active" aria-pressed="true" data-val="kitchen">Modular kitchen</button>
+            <button type="button" class="pill active" aria-pressed="true" data-val="wardrobe">Wardrobes</button>
+            <button type="button" class="pill" aria-pressed="false" data-val="living">Living &amp; dining</button>
+            <button type="button" class="pill" aria-pressed="false" data-val="ceiling">False ceiling</button>
+            <button type="button" class="pill" aria-pressed="false" data-val="painting">Painting</button>
+          </div>
+          <div class="opt-group" data-for="commercial" hidden>
+            <p class="q">3. Type of space</p>
+            <div class="pills light" data-calc="space">
+              <button type="button" class="pill active">Office</button>
+              <button type="button" class="pill">Shop / Showroom</button>
+              <button type="button" class="pill">Café / Restaurant</button>
+              <button type="button" class="pill">Other</button>
+            </div>
+          </div>
+          <div class="opt-group" data-for="home">
+          <p class="q">3. Home size</p>
           <div class="pills light" data-calc="size">
             <button type="button" class="pill" data-val="1">1 BHK</button>
             <button type="button" class="pill active" data-val="2">2 BHK</button>
             <button type="button" class="pill" data-val="3">3 BHK</button>
             <button type="button" class="pill" data-val="4">4 BHK</button>
           </div>
-          <p class="q">3. Finish package</p>
+          <p class="q">4. Finish package</p>
           <div class="pills light" data-calc="pkg">
             <button type="button" class="pill active" data-val="essential">Essential</button>
             <button type="button" class="pill" data-val="premium">Premium</button>
             <button type="button" class="pill" data-val="luxe">Luxe</button>
+          </div>
           </div>
         </div>
         <div class="calc-result">
@@ -309,21 +352,18 @@
     </div>
   </section>
 
-  <!-- ============ STUDIO VISIT ============ -->
+  <!-- ============ PROJECT VISIT ============ -->
   <section class="section visit" id="visit">
     <div class="container visit-grid">
-      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Deeaura design studio" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Modern office interior" loading="lazy">
       <div class="visit-info">
-        <h2>Visit our design studio</h2>
-        <p>See materials, finishes and full-size kitchen and wardrobe modules in person, and meet your designer over a coffee.</p>
-        <!-- Update with the studio's real details -->
+        <h2>See our ongoing projects</h2>
+        <p>We take you to homes and offices we are working on now, so you can see the materials, finishes and workmanship in person before you decide.</p>
         <ul>
-          <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&query=83%2F84+Mahatma+Gandhi+Street+Christ+Colony+Kovilpathagai+Avadi+Chennai+600062" target="_blank" rel="noopener">83/84, Mahatma Gandhi Street, Christ Colony, Kovilpathagai, Avadi, Chennai – 600062</a></li>
-          <li><span>Hours</span>Tue – Sun · 11 AM – 8 PM</li>
           <li><span>Phone</span><a href="tel:+917339419037">+91 73394 19037</a></li>
           <li><span>Email</span><a href="mailto:deeauraarchstudio@gmail.com">deeauraarchstudio@gmail.com</a></li>
         </ul>
-        <a href="#lead" class="btn btn-dark js-quote" data-note="I would like to visit the design studio">Schedule a Visit</a>
+        <a href="#lead" class="btn btn-dark js-quote" data-note="I would like to visit an ongoing project">Schedule a Project Visit</a>
       </div>
     </div>
   </section>
@@ -383,6 +423,7 @@
               <option>2 BHK</option>
               <option>3 BHK</option>
               <option>4 BHK / Villa</option>
+              <option>Individual house</option>
               <option>Modular kitchen</option>
               <option>Wardrobes</option>
               <option>Renovation</option>
@@ -401,6 +442,30 @@
         <div class="done-icon">✓</div>
         <h3>Thank you for your review!</h3>
         <p>We have received your review and will publish it on our website after approval.</p>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Opens from the quote buttons once the visitor has sent an enquiry, so they need not go back to the form -->
+  <dialog class="review-dialog" id="moreDialog" aria-labelledby="moreTitle">
+    <form id="moreForm" novalidate>
+      <button type="button" class="dlg-close" id="closeMore" aria-label="Close">&times;</button>
+      <div class="rv-body">
+        <h3 id="moreTitle"></h3>
+        <p class="rv-sub" id="moreText"></p>
+        <dl class="more-list" id="moreList">
+          <div><dt>Property</dt><dd id="moreProperty"></dd></div>
+          <div><dt>You need</dt><dd id="moreNeed"></dd></div>
+          <div id="moreNoteRow"><dt>Note</dt><dd id="moreNote"></dd></div>
+        </dl>
+        <p class="form-error" id="moreError" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary btn-full" id="moreSend">Send Request</button>
+        <button type="button" class="btn btn-ghost-dark btn-full" id="moreEdit">Change details</button>
+      </div>
+      <div class="rv-done">
+        <div class="done-icon">✓</div>
+        <h3>Request sent!</h3>
+        <p>We have received it. Our designer will call you soon.</p>
       </div>
     </form>
   </dialog>
