@@ -2,15 +2,23 @@
   Deeaura Arch Studio: receives website enquiries and reviews.
 
   Runs in Google Apps Script, attached to a Google Sheet.
-    Enquiry: saved in the Sheet and emailed to the studio.
+    Enquiry: saved in the Sheet, then sent to the studio by WhatsApp and email.
     Review:  saved as "Pending" and emailed with an approve link.
              The website shows it only after the studio approves it.
+
+  WhatsApp needs two Script properties (Project Settings > Script properties):
+    WA_TOKEN     the Meta access token. Never write it in this file.
+    WA_PHONE_ID  the "Phone number ID" of the sending number
+  Without them, enquiries still arrive by email.
 
   After changing this file: Deploy > Manage deployments > Edit > New version > Deploy.
 */
 
 const STUDIO_EMAIL = "deeauraarchstudio@gmail.com";
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzuAH0J5Kxkk7SteFctPk8Op8XQPYN3ywGlcd0ZVI6LMpKLIfoWMWeURNzKZsn47nnfVQ/exec";
+const WHATSAPP_TO = "917339419037"; // the studio's number, which receives the enquiries
+const WHATSAPP_TEMPLATE = "website_enquiry"; // approved in WhatsApp Manager, language English
+const WHATSAPP_FIELDS = ["name", "phone", "city", "property", "requirement", "start"]; // {{1}} to {{6}}
 const MAX_PER_HOUR = 60; // stops spam from flooding the studio
 const REVIEWS_ON_SITE = 12; // newest approved reviews shown on the website
 
@@ -19,7 +27,7 @@ const FORMS = {
     sheet: "Enquiries",
     subject: "New website enquiry",
     fields: ["name", "phone", "city", "property", "requirement", "start", "whatsappUpdates", "note"],
-    extra: ["Email"],
+    extra: ["Email", "WhatsApp"],
   },
   review: {
     sheet: "Reviews",
@@ -65,7 +73,7 @@ function handle_(data) {
     try {
       sheet = getSheet_(form);
       // The leading ' makes Sheets keep the value as plain text, never a formula.
-      sheet.appendRow([new Date()].concat(values.map((v) => "'" + v), isReview ? ["", "Pending", key] : [""]));
+      sheet.appendRow([new Date()].concat(values.map((v) => "'" + v), isReview ? ["", "Pending", key] : ["", ""]));
       row = sheet.getLastRow();
     } catch (err) {
       console.error("Sheet: " + err);
@@ -77,16 +85,20 @@ function handle_(data) {
     lock.releaseLock();
   }
 
+  const whatsapp = isReview ? "" : sendWhatsApp_(form, values);
   let email = "Sent";
   try {
-    sendEmail_(form, values, key);
+    sendEmail_(form, values, key, whatsapp);
   } catch (err) {
     console.error(err);
     email = ("Failed: " + (err.message || err)).slice(0, 300);
   }
-  if (row) sheet.getRange(row, values.length + 2).setValue(email);
+  if (row) {
+    sheet.getRange(row, values.length + 2).setValue(email);
+    if (!isReview) sheet.getRange(row, values.length + 3).setValue(whatsapp);
+  }
 
-  const ok = row > 0 || email === "Sent";
+  const ok = row > 0 || email === "Sent" || whatsapp === "Sent";
   if (!ok && data.id) cache.remove(id); // nothing got through, so allow a retry
   return { ok: ok };
 }
@@ -114,8 +126,45 @@ function getSheet_(form) {
   return sheet;
 }
 
-function sendEmail_(form, values, key) {
+// Returns "Sent", "Not set up" or "Failed: reason". A failure never stops the email.
+// "Sent" means Meta accepted the message for delivery.
+function sendWhatsApp_(form, values) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const token = (props.getProperty("WA_TOKEN") || "").trim();
+    const phoneId = (props.getProperty("WA_PHONE_ID") || "").trim();
+    if (!token || !phoneId) return "Not set up";
+    const response = UrlFetchApp.fetch("https://graph.facebook.com/v25.0/" + phoneId + "/messages", {
+      method: "post",
+      contentType: "application/json",
+      headers: { Authorization: "Bearer " + token },
+      payload: JSON.stringify({
+        messaging_product: "whatsapp",
+        to: WHATSAPP_TO,
+        type: "template",
+        template: {
+          name: WHATSAPP_TEMPLATE,
+          language: { code: "en" },
+          components: [{
+            type: "body",
+            parameters: WHATSAPP_FIELDS.map((f) => ({ type: "text", text: (values[form.fields.indexOf(f)] || "-").slice(0, 100) })),
+          }],
+        },
+      }),
+      muteHttpExceptions: true,
+    });
+    if (response.getResponseCode() === 200) return "Sent";
+    const error = JSON.parse(response.getContentText()).error || {};
+    return ("Failed: " + (error.code || "") + " " + (error.message || "unknown error")).slice(0, 300);
+  } catch (err) {
+    console.error(err);
+    return "Failed: could not reach WhatsApp";
+  }
+}
+
+function sendEmail_(form, values, key, whatsapp) {
   const lines = form.fields.map((f, i) => f + ": " + (values[i] || "-"));
+  if (whatsapp && whatsapp.indexOf("Failed") === 0) lines.push("", "This enquiry did not reach WhatsApp. " + whatsapp);
   const link = key ? WEB_APP_URL + "?review=" + key : "";
   const options = {};
   if (link) {
@@ -217,5 +266,5 @@ function testSetup() {
     type: "enquiry", name: "Test Enquiry", phone: "+919876543210", city: "Chennai", property: "2 BHK",
     requirement: "Full interiors", start: "Within a month", whatsappUpdates: "Yes", note: "Setup test, please ignore",
   });
-  console.log(JSON.stringify(result) + " - see the Email column in the Enquiries sheet.");
+  console.log(JSON.stringify(result) + " - see the Email and WhatsApp columns in the Enquiries sheet.");
 }
